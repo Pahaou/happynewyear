@@ -2,30 +2,31 @@ const $ = (id) => document.getElementById(id);
 const top_ = $("top"), under = $("under"), tearButton = $("tear");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-// Tên nằm sau dấu # nên không bị gửi lên máy chủ.
-const readNames = () => {
-  const params = new URLSearchParams(location.hash.slice(1));
-  return ["den", "tu"].map((key) => (params.get(key) || "").trim().slice(0, 30));
-};
-let [to, from] = readNames();
+// Điền tên hai bạn ở đây.
+const HER_NAME = "em yêu"; // ví dụ "em Lan"
+const SIGNED = "Anh của em";
 
 // Sửa lời chúc ở đây. Ngày âm đã đối chiếu với lịch âm 2026-2027.
-const sheets = () => [
+const sheets = [
   { date: "2026-12-31", lunar: "23 tháng 11", title: "Tờ cuối cùng",
-    wish: to ? `${from || "Có người"} gửi ${to} một cuốn lịch. Xé tờ này để sang năm mới.` : "Năm cũ còn đúng một tờ. Xé nốt để sang năm mới." },
+    wish: "Năm cũ còn đúng một tờ. Em xé giúp anh nhé, mình cùng sang năm mới." },
   { date: "2027-01-01", lunar: "24 tháng 11", title: "Năm mới đến rồi", holiday: true, petals: true,
-    wish: `Chúc ${to || "bạn"} một năm khỏe mạnh, làm gì cũng trôi chảy và luôn có thời gian cho người mình thương.` },
+    wish: "Chúc em một năm khỏe mạnh, ngủ ngon, cười nhiều. Chuyện gì lo lắng cứ chia cho anh một nửa." },
   { date: "2027-01-30", lunar: "23 tháng Chạp", title: "Ông Công ông Táo",
-    wish: "Chúc căn bếp nhà mình quanh năm đỏ lửa, có toàn chuyện vui để báo lên trời." },
+    wish: "Anh nhờ ông Táo báo lên trời một chuyện: có em là điều vui nhất của anh." },
   { date: "2027-02-05", lunar: "29 tháng Chạp", title: "Tất niên", holiday: true,
-    wish: "Chúc ai đi xa cũng về kịp bữa cơm cuối năm, mâm cơm đủ mặt cả nhà." },
+    wish: "Dọn nhà mệt thì nhắn anh. Chúc em bữa cơm cuối năm thật ngon, đủ mặt cả nhà." },
   { date: "2027-02-06", lunar: "mùng 1 tháng Giêng", title: "Mùng một Tết cha", holiday: true, petals: true,
-    wish: "Chúc cả nhà an khang, trong nhà đầy tiếng cười, ra ngõ gặp toàn điều lành." },
+    wish: "Chúc em và gia đình an khang. Mong năm Đinh Mùi thật dịu dàng với em." },
   { date: "2027-02-07", lunar: "mùng 2 tháng Giêng", title: "Mùng hai Tết mẹ", holiday: true,
-    wish: "Chúc ông bà, cha mẹ sống lâu, khỏe mạnh để năm nào cũng lì xì con cháu." },
-  { date: "2027-02-08", lunar: "mùng 3 tháng Giêng", title: "Mùng ba Tết thầy", holiday: true, petals: true,
-    wish: `Chúc ${to || "bạn"} học được thêm điều hay, gặp được người tốt. Năm mới vui vẻ!${from ? ` ${from} chúc.` : ""}` },
+    wish: "Chúc ba mẹ em luôn mạnh khỏe. Anh biết ơn ba mẹ vì đã có em." },
+  { date: "2027-02-08", lunar: "mùng 3 tháng Giêng", title: "Mùng ba Tết thầy", holiday: true,
+    wish: "Chúc em làm gì cũng thuận, gặp toàn người tốt. Lúc nào mệt thì đã có anh." },
+  { date: "2027-02-14", lunar: "mùng 9 tháng Giêng", title: "Ngày của hai đứa", holiday: true, petals: true,
+    wish: "Tết qua rồi, anh vẫn ở đây. Hôm nay em để dành cho anh nhé." },
 ];
+$("name").textContent = $("letter-name").textContent = HER_NAME;
+$("sign").textContent = SIGNED;
 
 let index = 0, busy = false;
 
@@ -37,7 +38,7 @@ function draw(el, sheet) {
   const add = (parent, cls, text = "") => {
     const node = document.createElement("div");
     node.className = cls;
-    node.textContent = text; // tên lấy từ link, không bao giờ chèn bằng innerHTML
+    node.textContent = text;
     parent.append(node);
     return node;
   };
@@ -52,11 +53,11 @@ function draw(el, sheet) {
 }
 
 function render() {
-  const all = sheets(), last = index === all.length - 1;
-  draw(top_, all[index]);
-  draw(under, all[index + 1]);
+  const last = index === sheets.length - 1;
+  draw(top_, sheets[index]);
+  draw(under, sheets[index + 1]);
   top_.classList.toggle("last", last);
-  tearButton.textContent = last ? "Xem lại từ đầu" : "Xé tờ lịch";
+  tearButton.textContent = last ? "Mở thư của anh" : "Xé tờ lịch";
 }
 
 // Mép răng cưa của tờ giấy vừa bị xé.
@@ -68,8 +69,7 @@ function tornEdge() {
 
 async function tear(dx = 0, direction = 1) {
   if (busy) return;
-  const all = sheets();
-  if (index === all.length - 1) { index = 0; render(); return; }
+  if (index === sheets.length - 1) return openLetter();
   busy = true;
   if (!calm.matches) {
     top_.style.clipPath = tornEdge();
@@ -83,7 +83,7 @@ async function tear(dx = 0, direction = 1) {
   index++;
   render();
   busy = false;
-  if (all[index].petals) dropPetals();
+  if (sheets[index].petals) dropPetals();
 }
 
 tearButton.addEventListener("click", () => tear());
@@ -91,7 +91,7 @@ tearButton.addEventListener("click", () => tear());
 // Kéo ngang để xé; vuốt dọc vẫn cuộn trang bình thường.
 let startX = null;
 top_.addEventListener("pointerdown", (e) => {
-  if (busy || !e.isPrimary || e.button || index === sheets().length - 1) return;
+  if (busy || !e.isPrimary || e.button || index === sheets.length - 1) return;
   startX = e.clientX;
   top_.setPointerCapture(e.pointerId);
   top_.classList.add("dragging");
@@ -112,7 +112,7 @@ const release = (e) => {
 top_.addEventListener("pointerup", release);
 top_.addEventListener("pointercancel", release);
 
-// Cánh mai, cánh đào rơi.
+// Cánh đào rơi.
 const canvas = $("petals"), ctx = canvas.getContext("2d");
 let petals = [], frame = 0;
 function dropPetals() {
@@ -124,7 +124,7 @@ function dropPetals() {
   petals = Array.from({ length: innerWidth < 600 ? 50 : 110 }, () => ({
     x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .8,
     size: 6 + Math.random() * 7, speed: 130 + Math.random() * 130, phase: Math.random() * 6.3,
-    color: Math.random() < .7 ? "#f8c924" : "#f29bb0",
+    color: Math.random() < .7 ? "#e0446b" : "#fff3f0",
   }));
   cancelAnimationFrame(frame);
   let previous = performance.now();
@@ -156,23 +156,20 @@ const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 const daysLeft = (Date.parse("2027-02-06") - Date.parse(today)) / 864e5;
 $("countdown").textContent = daysLeft > 0 ? `Còn ${daysLeft} ngày nữa là đến Tết Đinh Mùi.` : "Tết Đinh Mùi đã về.";
 
-$("form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const data = new FormData(e.target);
-  const params = new URLSearchParams();
-  for (const key of ["den", "tu"]) if (data.get(key).trim()) params.set(key, data.get(key).trim());
-  const url = `${location.origin}${location.pathname}#${params}`;
-  $("link").value = url;
-  $("result").hidden = false;
-  try {
-    await navigator.clipboard.writeText(url);
-    $("status").textContent = "Đã sao chép link. Dán vào Zalo hoặc Messenger để gửi.";
-  } catch {
-    $("link").select();
-    $("status").textContent = "Trình duyệt không cho sao chép tự động. Hãy giữ vào link ở trên để sao chép.";
-  }
+function openLetter() {
+  $("hint").hidden = true;
+  $("letter").hidden = false;
+  $("letter").focus({ preventScroll: true });
+  $("letter").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
+  dropPetals();
+}
+$("again").addEventListener("click", () => {
+  $("hint").hidden = false;
+  $("letter").hidden = true;
+  index = 0;
+  render();
+  scrollTo(0, 0);
+  tearButton.focus({ preventScroll: true });
 });
-$("link").addEventListener("focus", (e) => e.target.select());
 
-addEventListener("hashchange", () => { [to, from] = readNames(); index = 0; render(); });
 render();
