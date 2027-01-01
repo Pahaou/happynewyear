@@ -6,7 +6,6 @@
 :root {
   --night: #071927;
   --quay-color: #040e17;
-  --fur: #3b5868;
   --ivory: #fff3e0;
   --rose: #ff9fae;
   --champagne: #ffdc9a;
@@ -22,13 +21,19 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
 #fireworks { touch-action: manipulation; transition: opacity 1.5s; }
 
 .quay { position: fixed; inset: auto 0 0; height: var(--quay); background: linear-gradient(#0c2230, var(--quay-color) 12%); border-top: 1px solid rgb(255 220 154 / calc(.16 + var(--flash) * .5)); pointer-events: none; }
-.mice { position: fixed; left: 50%; bottom: calc(var(--quay) - var(--mouse) * .375); width: var(--mouse); translate: -50%; overflow: visible; pointer-events: none; }
-.fur { fill: var(--fur); stroke: rgb(255 226 178 / calc(.28 + var(--flash) * .7)); stroke-width: 1.5; }
+.couple { position: fixed; left: 50%; bottom: calc(var(--quay) - var(--mouse) * .375); width: var(--mouse); translate: -50%; overflow: visible; pointer-events: none; }
+.fur { fill: #58788a; stroke: rgb(255 226 178 / calc(.28 + var(--flash) * .7)); stroke-width: 1.5; }
 .ear { fill: #b9838c; }
 .nose { fill: var(--rose); }
 .fine { fill: none; stroke: #0a1a26; stroke-width: 2; stroke-linecap: round; }
-#her { --fur: #58788a; }
-.tails { stroke: #d9979f; }
+.tail { fill: none; stroke: #d9979f; stroke-width: 3.5; stroke-linecap: round; }
+.feather, .wing, .plume { stroke: rgb(255 226 178 / calc(.28 + var(--flash) * .7)); stroke-width: 1.5; }
+.feather { fill: #d8c6ab; }
+.wing { fill: #b99c7c; }
+.plume { fill: #b4553f; }
+.plume.dark { fill: #2c7078; }
+.comb { fill: #d84a58; }
+.beak { fill: #f0b04e; }
 .bow { fill: var(--rose); stroke: none; }
 
 main { position: fixed; inset: 0; pointer-events: none; }
@@ -52,10 +57,10 @@ button:active { scale: .97; }
 :focus-visible { outline: 2px solid var(--champagne); outline-offset: 4px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* Màn ngang: chữ bên trái, hai chú chuột bên phải */
+/* Màn ngang: chữ bên trái, Gà và Chuột bên phải */
 @media (min-width: 900px), (orientation: landscape) and (min-width: 560px) {
   :root { --quay: 15svh; --mouse: 25svh; }
-  .mice { left: 73%; }
+  .couple { left: 73%; }
   h1 { inset: 17svh auto auto 7vw; text-align: left; font-size: min(7.2vw, 13svh); }
   #letter { inset: 10svh auto auto 7vw; width: min(44vw, 34rem); max-width: none; max-height: calc(86svh - var(--quay)); font-size: clamp(1.15rem, 3.5svh, 2rem); }
   button { left: 7vw; bottom: calc(var(--quay) / 2); translate: 0 50%; }
