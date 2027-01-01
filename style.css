@@ -1,93 +1,69 @@
-/* Mỗi phông gồm 2 tệp: chữ Latin và chữ có dấu tiếng Việt */
-@font-face { font-family: Phudu; font-weight: 300 900; font-display: swap; src: url(fonts/phudu-latin-wght-normal.woff2) format("woff2"); }
-@font-face { font-family: Phudu; font-weight: 300 900; font-display: swap; src: url(fonts/phudu-vietnamese-wght-normal.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
-@font-face { font-family: "Be Vietnam Pro"; font-weight: 400; font-display: swap; src: url(fonts/be-vietnam-pro-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Be Vietnam Pro"; font-weight: 400; font-display: swap; src: url(fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: Imbue; font-weight: 100 900; font-display: swap; src: url(fonts/imbue-latin-standard-normal.woff2) format("woff2"); }
+@font-face { font-family: Imbue; font-weight: 100 900; font-display: swap; src: url(fonts/imbue-vietnamese-standard-normal.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
 @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; font-display: swap; src: url(fonts/be-vietnam-pro-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; font-display: swap; src: url(fonts/be-vietnam-pro-vietnamese-600-normal.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
 
 :root {
-  --wall: #f5bcc3;
-  --dado: #7d1733;
-  --ink: #4a0f20;
-  --paper: #f7f8f3;
-  --red: #c5162e;
-  --green: #0b6b4f;
-  --mai: #f8c924;
-  --pad: clamp(1.25rem, 5vw, 5rem);
+  --night: #071927;
+  --quay-color: #040e17;
+  --fur: #3b5868;
+  --ivory: #fff3e0;
+  --rose: #ff9fae;
+  --champagne: #ffdc9a;
+  --quay: 20svh;        /* chiều cao bờ kè */
+  --mouse: min(44vw, 20svh);
+  --flash: 0;           /* app.js đổi theo ánh pháo hoa */
 }
 * { box-sizing: border-box; margin: 0; }
-body { background: var(--dado); color: var(--ink); font: 400 1.0625rem/1.6 "Be Vietnam Pro", system-ui, sans-serif; overflow-x: hidden; }
-h1, .board-title, .month, .day, .title { font-family: Phudu, "Be Vietnam Pro", sans-serif; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--night); color: var(--ivory); font-family: Imbue, Georgia, serif; -webkit-tap-highlight-color: transparent; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+#fireworks { touch-action: manipulation; transition: opacity 1.5s; }
 
-main { display: grid; }
-header, .calendar { background: var(--wall); padding-inline: var(--pad); }
+.quay { position: fixed; inset: auto 0 0; height: var(--quay); background: linear-gradient(#0c2230, var(--quay-color) 12%); border-top: 1px solid rgb(255 220 154 / calc(.16 + var(--flash) * .5)); pointer-events: none; }
+.mice { position: fixed; left: 50%; bottom: calc(var(--quay) - var(--mouse) * .375); width: var(--mouse); translate: -50%; overflow: visible; pointer-events: none; }
+.fur { fill: var(--fur); stroke: rgb(255 226 178 / calc(.28 + var(--flash) * .7)); stroke-width: 1.5; }
+.ear { fill: #b9838c; }
+.nose { fill: var(--rose); }
+.fine { fill: none; stroke: #0a1a26; stroke-width: 2; stroke-linecap: round; }
+#her { --fur: #58788a; }
+.tails { stroke: #d9979f; }
+.bow { fill: var(--rose); stroke: none; }
 
-header { padding-top: max(1.25rem, env(safe-area-inset-top)); text-align: center; }
-h1 { font-size: clamp(1.9rem, 9vw, 2.75rem); font-weight: 800; line-height: 1.12; text-wrap: balance; }
-h1 span { display: block; }
+main { position: fixed; inset: 0; pointer-events: none; }
+h1 { position: absolute; inset: 11svh 1.25rem auto; text-align: center; font-size: clamp(2.5rem, min(12vw, 7.5svh), 4.5rem); font-weight: 300; line-height: 1.05; letter-spacing: -.01em; transition: opacity 1s; }
+h1 span { display: block; font-size: 1.9em; line-height: 1; }
+.started h1 { opacity: 0; visibility: hidden; transition: opacity 1s, visibility 0s 1s; }
 
-.calendar { display: grid; justify-items: center; gap: 1.25rem; padding-block: 2.75rem 2rem; }
-.board { position: relative; width: min(100%, 25rem, 52svh); min-width: min(100%, 16rem); padding: .6rem .8rem .8rem; background: var(--red); box-shadow: .5rem .6rem 0 rgb(74 15 32 / .2); }
-.nail { position: absolute; bottom: 100%; left: 50%; width: 6.5rem; translate: -50%; }
-.board-title { display: flex; justify-content: center; align-items: center; gap: .6rem; padding-bottom: .5rem; color: #fff; font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
-.board-title svg { width: 1.5rem; }
+#letter { position: absolute; inset: 7svh 1.5rem auto; max-width: 27rem; max-height: calc(93svh - var(--quay) - var(--mouse) * .6); margin-inline: auto; overflow-y: auto; outline: 0; pointer-events: auto; font-size: clamp(1.3rem, min(6vw, 3.1svh), 1.75rem); font-weight: 400; line-height: 1.38; text-wrap: pretty; }
+#letter h2 { font-size: 1.7em; font-weight: 300; line-height: 1.15; }
+#letter p { margin-top: .8em; }
+#letter > * { animation: appear 1.4s both; }
+#letter > :nth-child(2) { animation-delay: 1s; }
+#letter > :nth-child(3) { animation-delay: 2.6s; }
+#letter > :nth-child(4) { animation-delay: 4.2s; }
+@keyframes appear { from { opacity: 0; } }
+.reading #fireworks { opacity: .5; }
 
-.stack { position: relative; aspect-ratio: 3 / 4; container-type: size; }
-.stack::before { content: ""; position: absolute; inset: 0 0 -.35rem; background: repeating-linear-gradient(#fff 0 1px, #b9c4bd 1px 2px); }
-.sheet { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 4cqh 6cqw; background: var(--paper); color: var(--green); text-align: center; }
-.sheet.holiday { color: var(--red); }
-#top { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
-#top.dragging { cursor: grabbing; }
-#top.last { cursor: default; }
-.month { align-self: stretch; display: flex; justify-content: space-between; border-bottom: 2px solid; font-size: 6.4cqh; font-weight: 600; line-height: 1.35; }
-.day { flex: 1; display: grid; place-items: center; font-size: 42cqh; font-weight: 900; line-height: .8; }
-.title { font-size: 7cqh; font-weight: 700; line-height: 1.3; }
-.wish { min-height: 22cqh; margin-block: 1cqh 2cqh; color: var(--ink); font-size: clamp(.8rem, 3.7cqh, 1.05rem); line-height: 1.5; text-wrap: balance; overflow-wrap: anywhere; }
-.weekday { align-self: stretch; padding-top: 1.5cqh; border-top: 1px solid; font-size: clamp(.78rem, 3.4cqh, 1rem); font-weight: 600; }
+button { position: absolute; bottom: max(1rem, env(safe-area-inset-bottom)); left: 50%; translate: -50%; min-width: 11rem; min-height: 3rem; padding: .75rem 1.75rem; border: 0; border-radius: 99px; background: var(--ivory); color: var(--night); font: 600 1rem/1.3 "Be Vietnam Pro", system-ui, sans-serif; cursor: pointer; pointer-events: auto; transition: background .2s, opacity .6s; }
+button:hover { background: var(--champagne); }
+button:active { scale: .97; }
+:focus-visible { outline: 2px solid var(--champagne); outline-offset: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-button { min-height: 3rem; padding: .6rem 1.6rem; border: 0; border-radius: 2px; background: var(--mai); color: var(--ink); font: 600 1.0625rem/1.3 "Be Vietnam Pro", system-ui, sans-serif; cursor: pointer; }
-button.primary { min-width: 13rem; background: var(--ink); color: #fff; }
-button:hover { filter: brightness(1.12); }
-button:active { translate: 0 2px; }
-:focus-visible { outline: 3px solid var(--mai); outline-offset: 3px; }
-.calendar :focus-visible { outline-color: var(--ink); }
-
-.letter { display: grid; align-content: center; min-height: 9rem; padding: 2.5rem var(--pad) max(3rem, env(safe-area-inset-bottom)); border-top: .5rem solid var(--ink); color: #fff; }
-#hint { text-align: center; }
-#letter { width: min(100%, 38rem); margin-inline: auto; outline: 0; font-size: 1.125rem; line-height: 1.75; }
-#letter p { margin-top: 1rem; text-wrap: pretty; }
-h2 { font-family: Phudu, "Be Vietnam Pro", sans-serif; font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 700; line-height: 1.3; }
-#letter button { margin-top: 2rem; }
-
-#hearts { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-
-/* Màn rộng, và điện thoại xoay ngang: chữ bên trái, lịch bên phải */
-@media (min-width: 900px), (orientation: landscape) and (min-width: 600px) {
-  main { grid-template-columns: 1.15fr 1fr; }
-  header { display: flex; flex-direction: column; justify-content: center; padding-block: 2rem; padding-right: 0; text-align: left; }
-  h1 { font-size: clamp(2.5rem, 7vw, 7rem); line-height: 1.05; }
-  h1 span { font-size: 1.9em; line-height: .95; }
-  .calendar { align-content: center; min-height: min(100svh, 60rem); padding-block: 4rem 2.5rem; }
-  .board { width: min(100%, 27rem, 54svh); }
-  .letter { grid-column: 1 / -1; }
+/* Màn ngang: chữ bên trái, hai chú chuột bên phải */
+@media (min-width: 900px), (orientation: landscape) and (min-width: 560px) {
+  :root { --quay: 15svh; --mouse: 25svh; }
+  .mice { left: 73%; }
+  h1 { inset: 17svh auto auto 7vw; text-align: left; font-size: min(7.2vw, 13svh); }
+  #letter { inset: 10svh auto auto 7vw; width: min(44vw, 34rem); max-width: none; max-height: calc(86svh - var(--quay)); font-size: clamp(1.15rem, 3.5svh, 2rem); }
+  button { left: 7vw; bottom: calc(var(--quay) / 2); translate: 0 50%; }
 }
-
-/* Màn hình thấp: thu gọn để nút xé luôn nằm trong tầm nhìn */
-@media (max-height: 620px) and (orientation: portrait) {
-  h1 { font-size: 1.7rem; }
-  .board-title { display: none; }
-  .board { padding-top: .8rem; }
-  .stack { aspect-ratio: 5 / 6; }
-  .day { font-size: 36cqh; }
-  .calendar { gap: .9rem; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #letter { top: 5svh; width: 50vw; font-size: 4.9svh; line-height: 1.3; }
+  #letter p { margin-top: .5em; }
 }
-@media (max-height: 500px) and (orientation: landscape) and (min-width: 600px) {
-  main { grid-template-columns: 1fr auto; }
-  h1 { font-size: 5.4vw; }
-  .board-title { display: none; }
-  .board { width: 16rem; padding-top: .8rem; }
-  .day { font-size: 36cqh; }
-  .calendar { grid-auto-flow: column; align-items: end; padding-block: 2.6rem 1rem; }
-  button.primary { min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, #letter > * { animation: none; transition: none !important; }
 }

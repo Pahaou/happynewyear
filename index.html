@@ -5,52 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chúc Mừng Năm Mới Em Bé</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Gửi Chuột. Xé tờ lịch để sang năm 2027 nhé.">
-<meta name="theme-color" content="#f5bcc3">
+<meta name="description" content="Gửi Chuột. Chạm vào để đón năm mới.">
+<meta name="theme-color" content="#071927">
 <meta property="og:title" content="Chúc Mừng Năm Mới Em Bé">
-<meta property="og:description" content="Gửi Chuột. Xé tờ lịch để sang năm 2027 nhé.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23c5162e'/%3E%3Cpath d='M5 10h22v18H5z' fill='%23f7f8f3'/%3E%3Ctext x='16' y='25' font-size='16' font-weight='900' text-anchor='middle' fill='%23c5162e' font-family='sans-serif'%3E1%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/phudu-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:description" content="Gửi Chuột. Chạm vào để đón năm mới.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath fill='%23ff9fae' d='M0 38C-62 -4 -34 -46 0 -18C34 -46 62 -4 0 38Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/imbue-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header>
-    <h1>Chúc Mừng Năm Mới <span>Em Bé</span></h1>
-  </header>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<div class="quay"></div>
 
-  <section class="calendar" aria-label="Lịch năm mới">
-    <div class="board">
-      <svg class="nail" viewBox="0 0 120 46" aria-hidden="true"><path d="M8 46 60 8l52 38" fill="none" stroke="#4a0f20" stroke-width="2"/><circle cx="60" cy="8" r="6" fill="#4a0f20"/></svg>
-      <p class="board-title">
-        <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#heart"/></svg>
-        Năm 2027
-        <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#heart"/></svg>
-      </p>
-      <div class="stack">
-        <article class="sheet" id="under" aria-hidden="true"></article>
-        <article class="sheet" id="top" aria-live="polite"></article>
-      </div>
-    </div>
-    <button id="tear" class="primary" type="button">Xé tờ lịch</button>
-  </section>
-
-  <section class="letter" aria-label="Thư gửi em">
-    <p id="hint">Xé tờ lịch, em sẽ thấy một lá thư.</p>
-    <div id="letter" tabindex="-1" hidden>
-      <h2>Gửi Chuột,</h2>
-      <p>Chúc em có một năm mới thật vui vẻ, mọi phiền năm trước đều biến mất.</p>
-      <p>Hi vọng năm nay anh và em, chúng ta sẽ đi trên hành trình mới cùng nhau.</p>
-      <p>Chúc em năm 2027 thật nhiều niềm vui, và mong em luôn biết rằng em luôn xinh đẹp như lần đầu gặp em.</p>
-      <button id="again" type="button">Xem lại từ đầu</button>
-    </div>
-  </section>
-</main>
-<canvas id="hearts" aria-hidden="true"></canvas>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <path id="heart" fill="#fff" d="M0 38C-62 -4 -34 -46 0 -18C34 -46 62 -4 0 38Z"/>
+<!-- Hai chú chuột chạm mũi, đuôi đan thành trái tim -->
+<svg class="mice" viewBox="0 0 216 232" role="img" aria-label="Hai chú chuột ngồi chạm mũi nhau, đuôi đan thành hình trái tim">
+  <defs>
+    <g id="mouse">
+      <circle class="ear" cx="78" cy="30" r="15"/>
+      <path class="fur" d="M26 152C12 116 30 80 56 74C84 78 100 114 92 152Z"/>
+      <path class="fur" d="M36 60C36 40 54 30 74 34C90 38 103 54 109 66C110 72 104 75 97 76C84 83 62 88 48 80C40 75 36 69 36 60Z"/>
+      <circle class="fur" cx="52" cy="34" r="20"/><circle class="ear" cx="53" cy="35" r="13"/>
+      <path class="fine" d="M77 55q5 5 10 0M93 69l-15 3M94 72l-12 7M66 112q14 2 20 12"/>
+      <circle class="nose" cx="108" cy="67" r="3.5"/>
+    </g>
+  </defs>
+  <g class="tails" fill="none" stroke-width="3.5" stroke-linecap="round">
+    <path d="M88 149C96 152 108 158 108 170C112 152 146 150 145 178C144 198 122 212 108 226"/>
+    <path d="M128 149C120 152 108 158 108 170C104 152 70 150 71 178C72 198 94 212 108 226"/>
+  </g>
+  <use id="him" href="#mouse"/>
+  <g id="her" transform="translate(209 15.2) scale(-.9 .9)">
+    <use href="#mouse"/>
+    <path class="bow" d="M62 17C53 7 44 8 45 18C45 28 54 27 62 20C70 27 79 28 79 18C80 8 71 7 62 17Z"/>
+  </g>
 </svg>
+
+<main>
+  <h1 id="title">Chúc Mừng Năm Mới <span>Em Bé</span></h1>
+  <p class="sr" id="year" role="status"></p>
+  <article id="letter" tabindex="-1" hidden>
+    <h2>Gửi Chuột,</h2>
+    <p>Chúc em có một năm mới thật vui vẻ, mọi phiền năm trước đều biến mất.</p>
+    <p>Hi vọng năm nay anh và em, chúng ta sẽ đi trên hành trình mới cùng nhau.</p>
+    <p>Chúc em năm 2027 thật nhiều niềm vui, và mong em luôn biết rằng em luôn xinh đẹp như lần đầu gặp em.</p>
+  </article>
+  <button id="go" type="button">Đón năm mới</button>
+</main>
 <script src="app.js"></script>
 </body>
 </html>
