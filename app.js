@@ -2,31 +2,10 @@ const $ = (id) => document.getElementById(id);
 const top_ = $("top"), under = $("under"), tearButton = $("tear");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-// Điền tên hai bạn ở đây.
-const HER_NAME = "em yêu"; // ví dụ "em Lan"
-const SIGNED = "Anh của em";
-
-// Sửa lời chúc ở đây. Ngày âm đã đối chiếu với lịch âm 2026-2027.
 const sheets = [
-  { date: "2026-12-31", lunar: "23 tháng 11", title: "Tờ cuối cùng",
-    wish: "Năm cũ còn đúng một tờ. Em xé giúp anh nhé, mình cùng sang năm mới." },
-  { date: "2027-01-01", lunar: "24 tháng 11", title: "Năm mới đến rồi", holiday: true, petals: true,
-    wish: "Chúc em một năm khỏe mạnh, ngủ ngon, cười nhiều. Chuyện gì lo lắng cứ chia cho anh một nửa." },
-  { date: "2027-01-30", lunar: "23 tháng Chạp", title: "Ông Công ông Táo",
-    wish: "Anh nhờ ông Táo báo lên trời một chuyện: có em là điều vui nhất của anh." },
-  { date: "2027-02-05", lunar: "29 tháng Chạp", title: "Tất niên", holiday: true,
-    wish: "Dọn nhà mệt thì nhắn anh. Chúc em bữa cơm cuối năm thật ngon, đủ mặt cả nhà." },
-  { date: "2027-02-06", lunar: "mùng 1 tháng Giêng", title: "Mùng một Tết cha", holiday: true, petals: true,
-    wish: "Chúc em và gia đình an khang. Mong năm Đinh Mùi thật dịu dàng với em." },
-  { date: "2027-02-07", lunar: "mùng 2 tháng Giêng", title: "Mùng hai Tết mẹ", holiday: true,
-    wish: "Chúc ba mẹ em luôn mạnh khỏe. Anh biết ơn ba mẹ vì đã có em." },
-  { date: "2027-02-08", lunar: "mùng 3 tháng Giêng", title: "Mùng ba Tết thầy", holiday: true,
-    wish: "Chúc em làm gì cũng thuận, gặp toàn người tốt. Lúc nào mệt thì đã có anh." },
-  { date: "2027-02-14", lunar: "mùng 9 tháng Giêng", title: "Ngày của hai đứa", holiday: true, petals: true,
-    wish: "Tết qua rồi, anh vẫn ở đây. Hôm nay em để dành cho anh nhé." },
+  { date: "2026-12-31", title: "Ngày cuối năm", wish: "Em xé tờ này để sang năm mới nhé." },
+  { date: "2027-01-01", title: "Năm mới đến rồi", wish: "Chúc em có một năm mới thật vui vẻ.", holiday: true },
 ];
-$("name").textContent = $("letter-name").textContent = HER_NAME;
-$("sign").textContent = SIGNED;
 
 let index = 0, busy = false;
 
@@ -48,7 +27,7 @@ function draw(el, sheet) {
   add(el, "day", day);
   add(el, "title", sheet.title);
   add(el, "wish", sheet.wish);
-  add(el, "lunar", `${weekday}, ${sheet.lunar} âm lịch`);
+  add(el, "weekday", weekday);
   el.classList.toggle("holiday", !!sheet.holiday);
 }
 
@@ -83,7 +62,7 @@ async function tear(dx = 0, direction = 1) {
   index++;
   render();
   busy = false;
-  if (sheets[index].petals) dropPetals();
+  dropHearts();
 }
 
 tearButton.addEventListener("click", () => tear());
@@ -112,18 +91,19 @@ const release = (e) => {
 top_.addEventListener("pointerup", release);
 top_.addEventListener("pointercancel", release);
 
-// Cánh đào rơi.
-const canvas = $("petals"), ctx = canvas.getContext("2d");
-let petals = [], frame = 0;
-function dropPetals() {
+// Trái tim rơi.
+const canvas = $("hearts"), ctx = canvas.getContext("2d");
+const heart = new Path2D($("heart").getAttribute("d"));
+let hearts = [], frame = 0;
+function dropHearts() {
   if (calm.matches) return;
   const scale = Math.min(devicePixelRatio, 2);
   canvas.width = innerWidth * scale;
   canvas.height = innerHeight * scale;
   ctx.scale(scale, scale);
-  petals = Array.from({ length: innerWidth < 600 ? 50 : 110 }, () => ({
+  hearts = Array.from({ length: innerWidth < 600 ? 50 : 110 }, () => ({
     x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .8,
-    size: 6 + Math.random() * 7, speed: 130 + Math.random() * 130, phase: Math.random() * 6.3,
+    size: 8 + Math.random() * 10, speed: 130 + Math.random() * 130, phase: Math.random() * 6.3,
     color: Math.random() < .7 ? "#e0446b" : "#fff3f0",
   }));
   cancelAnimationFrame(frame);
@@ -132,36 +112,30 @@ function dropPetals() {
     const dt = Math.min((now - previous) / 1000, .05);
     previous = now;
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (const p of petals) {
+    for (const p of hearts) {
       p.y += p.speed * dt;
       p.phase += 2.5 * dt;
       ctx.save();
       ctx.translate(p.x + Math.sin(p.phase) * 22, p.y);
-      ctx.rotate(p.phase);
+      ctx.rotate(Math.sin(p.phase) * .4);
       ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, p.size, p.size * (.35 + .3 * Math.abs(Math.cos(p.phase))), 0, 0, 7);
-      ctx.fill();
+      ctx.scale(p.size / 40, p.size / 40);
+      ctx.fill(heart);
       ctx.restore();
     }
-    petals = petals.filter((p) => p.y < innerHeight + 20);
-    if (petals.length) frame = requestAnimationFrame(step);
+    hearts = hearts.filter((p) => p.y < innerHeight + 20);
+    if (hearts.length) frame = requestAnimationFrame(step);
     else ctx.clearRect(0, 0, innerWidth, innerHeight);
   };
   frame = requestAnimationFrame(step);
 }
-
-// Số ngày đến Tết, tính theo ngày ở Việt Nam.
-const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
-const daysLeft = (Date.parse("2027-02-06") - Date.parse(today)) / 864e5;
-$("countdown").textContent = daysLeft > 0 ? `Còn ${daysLeft} ngày nữa là đến Tết Đinh Mùi.` : "Tết Đinh Mùi đã về.";
 
 function openLetter() {
   $("hint").hidden = true;
   $("letter").hidden = false;
   $("letter").focus({ preventScroll: true });
   $("letter").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
-  dropPetals();
+  dropHearts();
 }
 $("again").addEventListener("click", () => {
   $("hint").hidden = false;

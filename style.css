@@ -26,12 +26,11 @@ header, .calendar { background: var(--wall); padding-inline: var(--pad); }
 header { padding-top: max(1.25rem, env(safe-area-inset-top)); text-align: center; }
 h1 { font-size: clamp(1.9rem, 9vw, 2.75rem); font-weight: 800; line-height: 1.12; text-wrap: balance; }
 h1 span { display: block; }
-#countdown { margin-top: .25rem; }
 
 .calendar { display: grid; justify-items: center; gap: 1.25rem; padding-block: 2.75rem 2rem; }
 .board { position: relative; width: min(100%, 25rem, 52svh); min-width: min(100%, 16rem); padding: .6rem .8rem .8rem; background: var(--red); box-shadow: .5rem .6rem 0 rgb(74 15 32 / .2); }
 .nail { position: absolute; bottom: 100%; left: 50%; width: 6.5rem; translate: -50%; }
-.board-title { display: flex; justify-content: center; align-items: center; gap: .6rem; padding-bottom: .5rem; color: var(--mai); font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
+.board-title { display: flex; justify-content: center; align-items: center; gap: .6rem; padding-bottom: .5rem; color: #fff; font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
 .board-title svg { width: 1.5rem; }
 
 .stack { position: relative; aspect-ratio: 3 / 4; container-type: size; }
@@ -45,7 +44,7 @@ h1 span { display: block; }
 .day { flex: 1; display: grid; place-items: center; font-size: 42cqh; font-weight: 900; line-height: .8; }
 .title { font-size: 7cqh; font-weight: 700; line-height: 1.3; }
 .wish { min-height: 22cqh; margin-block: 1cqh 2cqh; color: var(--ink); font-size: clamp(.8rem, 3.7cqh, 1.05rem); line-height: 1.5; text-wrap: balance; overflow-wrap: anywhere; }
-.lunar { align-self: stretch; padding-top: 1.5cqh; border-top: 1px solid; font-size: clamp(.78rem, 3.4cqh, 1rem); font-weight: 600; }
+.weekday { align-self: stretch; padding-top: 1.5cqh; border-top: 1px solid; font-size: clamp(.78rem, 3.4cqh, 1rem); font-weight: 600; }
 
 button { min-height: 3rem; padding: .6rem 1.6rem; border: 0; border-radius: 2px; background: var(--mai); color: var(--ink); font: 600 1.0625rem/1.3 "Be Vietnam Pro", system-ui, sans-serif; cursor: pointer; }
 button.primary { min-width: 13rem; background: var(--ink); color: #fff; }
@@ -57,11 +56,11 @@ button:active { translate: 0 2px; }
 .letter { display: grid; align-content: center; min-height: 9rem; padding: 2.5rem var(--pad) max(3rem, env(safe-area-inset-bottom)); border-top: .5rem solid var(--ink); color: #fff; }
 #hint { text-align: center; }
 #letter { width: min(100%, 38rem); margin-inline: auto; outline: 0; font-size: 1.125rem; line-height: 1.75; }
-#letter p { margin-top: 1rem; }
-h2, .sign { font-family: Phudu, "Be Vietnam Pro", sans-serif; font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 700; line-height: 1.3; }
-#letter .sign { margin-block: 1.5rem 2rem; text-align: right; }
+#letter p { margin-top: 1rem; text-wrap: pretty; }
+h2 { font-family: Phudu, "Be Vietnam Pro", sans-serif; font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 700; line-height: 1.3; }
+#letter button { margin-top: 2rem; }
 
-#petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#hearts { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* Màn rộng, và điện thoại xoay ngang: chữ bên trái, lịch bên phải */
 @media (min-width: 900px), (orientation: landscape) and (min-width: 600px) {
@@ -69,7 +68,6 @@ h2, .sign { font-family: Phudu, "Be Vietnam Pro", sans-serif; font-size: clamp(1
   header { display: flex; flex-direction: column; justify-content: center; padding-block: 2rem; padding-right: 0; text-align: left; }
   h1 { font-size: clamp(2.5rem, 7vw, 7rem); line-height: 1.05; }
   h1 span { font-size: 1.9em; line-height: .95; }
-  #countdown { margin-top: 1.5rem; font-size: clamp(1rem, 1.5vw, 1.35rem); }
   .calendar { align-content: center; min-height: min(100svh, 60rem); padding-block: 4rem 2.5rem; }
   .board { width: min(100%, 27rem, 54svh); }
   .letter { grid-column: 1 / -1; }
@@ -78,7 +76,6 @@ h2, .sign { font-family: Phudu, "Be Vietnam Pro", sans-serif; font-size: clamp(1
 /* Màn hình thấp: thu gọn để nút xé luôn nằm trong tầm nhìn */
 @media (max-height: 620px) and (orientation: portrait) {
   h1 { font-size: 1.7rem; }
-  #countdown { font-size: .9rem; }
   .board-title { display: none; }
   .board { padding-top: .8rem; }
   .stack { aspect-ratio: 5 / 6; }
@@ -88,7 +85,6 @@ h2, .sign { font-family: Phudu, "Be Vietnam Pro", sans-serif; font-size: clamp(1
 @media (max-height: 500px) and (orientation: landscape) and (min-width: 600px) {
   main { grid-template-columns: 1fr auto; }
   h1 { font-size: 5.4vw; }
-  #countdown { margin-top: .75rem; }
   .board-title { display: none; }
   .board { width: 16rem; padding-top: .8rem; }
   .day { font-size: 36cqh; }

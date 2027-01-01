@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chúc mừng năm mới, em yêu</title>
+<title>Chúc Mừng Năm Mới Em Bé</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Anh có một cuốn lịch cho em. Mỗi tờ là một lời chúc.">
+<meta name="description" content="Gửi Chuột. Xé tờ lịch để sang năm 2027 nhé.">
 <meta name="theme-color" content="#f5bcc3">
-<meta property="og:title" content="Chúc mừng năm mới, em yêu">
-<meta property="og:description" content="Anh có một cuốn lịch cho em. Mỗi tờ là một lời chúc.">
+<meta property="og:title" content="Chúc Mừng Năm Mới Em Bé">
+<meta property="og:description" content="Gửi Chuột. Xé tờ lịch để sang năm 2027 nhé.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23c5162e'/%3E%3Cpath d='M5 10h22v18H5z' fill='%23f7f8f3'/%3E%3Ctext x='16' y='25' font-size='16' font-weight='900' text-anchor='middle' fill='%23c5162e' font-family='sans-serif'%3E1%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/phudu-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -16,17 +16,16 @@
 <body>
 <main>
   <header>
-    <h1>Chúc mừng năm mới, <span id="name">em yêu</span></h1>
-    <p id="countdown"></p>
+    <h1>Chúc Mừng Năm Mới <span>Em Bé</span></h1>
   </header>
 
   <section class="calendar" aria-label="Lịch năm mới">
     <div class="board">
       <svg class="nail" viewBox="0 0 120 46" aria-hidden="true"><path d="M8 46 60 8l52 38" fill="none" stroke="#4a0f20" stroke-width="2"/><circle cx="60" cy="8" r="6" fill="#4a0f20"/></svg>
       <p class="board-title">
-        <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#mai"/></svg>
-        Đinh Mùi
-        <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#mai"/></svg>
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#heart"/></svg>
+        Năm 2027
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#heart"/></svg>
       </p>
       <div class="stack">
         <article class="sheet" id="under" aria-hidden="true"></article>
@@ -37,24 +36,20 @@
   </section>
 
   <section class="letter" aria-label="Thư gửi em">
-    <p id="hint">Xé hết lịch, em sẽ thấy một lá thư.</p>
+    <p id="hint">Xé tờ lịch, em sẽ thấy một lá thư.</p>
     <div id="letter" tabindex="-1" hidden>
-      <h2>Gửi <span id="letter-name">em yêu</span>,</h2>
-      <p>Cảm ơn em đã ở bên anh trong năm vừa rồi. Có em, những ngày bình thường cũng thành ngày đáng nhớ.</p>
-      <p>Năm mới anh không hứa điều gì to tát. Anh chỉ muốn được nghe em kể chuyện mỗi ngày, ăn cùng em thêm nhiều bữa cơm, và ở cạnh em cả những hôm em không vui.</p>
-      <p>Chúc em năm 2027 thật nhiều sức khỏe, thật nhiều niềm vui, và luôn biết rằng có một người thương em rất nhiều.</p>
-      <p class="sign" id="sign">Anh của em</p>
+      <h2>Gửi Chuột,</h2>
+      <p>Chúc em có một năm mới thật vui vẻ, mọi phiền năm trước đều biến mất.</p>
+      <p>Hi vọng năm nay anh và em, chúng ta sẽ đi trên hành trình mới cùng nhau.</p>
+      <p>Chúc em năm 2027 thật nhiều niềm vui, và mong em luôn biết rằng em luôn xinh đẹp như lần đầu gặp em.</p>
       <button id="again" type="button">Xem lại từ đầu</button>
     </div>
   </section>
 </main>
-<canvas id="petals" aria-hidden="true"></canvas>
+<canvas id="hearts" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <g id="mai">
-    <g fill="#f8c924"><circle cy="-25" r="19"/><circle cy="-25" r="19" transform="rotate(72)"/><circle cy="-25" r="19" transform="rotate(144)"/><circle cy="-25" r="19" transform="rotate(216)"/><circle cy="-25" r="19" transform="rotate(288)"/></g>
-    <circle r="9" fill="#c5162e"/>
-  </g>
+  <path id="heart" fill="#fff" d="M0 38C-62 -4 -34 -46 0 -18C34 -46 62 -4 0 38Z"/>
 </svg>
 <script src="app.js"></script>
 </body>
