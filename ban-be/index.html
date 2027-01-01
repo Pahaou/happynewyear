@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chúc Mừng Năm Mới Cả Hội</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="4 gà, 1 khỉ, 1 chuột. Chạm vào để đón năm mới.">
+<meta name="theme-color" content="#071927">
+<meta property="og:title" content="Chúc Mừng Năm Mới Cả Hội">
+<meta property="og:description" content="4 gà, 1 khỉ, 1 chuột. Chạm vào để đón năm mới.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://happynewyear-ruby-theta.vercel.app/ban-be/">
+<meta property="og:image" content="https://happynewyear-ruby-theta.vercel.app/ban-be/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bốn gà, một khỉ, một chuột dưới trời pháo hoa">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath fill='%23ff9fae' d='M0 38C-62 -4 -34 -46 0 -18C34 -46 62 -4 0 38Z'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/imbue-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<div class="quay"></div>
+
+<!-- 4 gà, 1 khỉ, 1 chuột ngồi xem pháo hoa -->
+<svg class="couple group" viewBox="0 0 592 232" role="img" aria-label="Bốn chú gà, một chú khỉ cầm pháo bông và một chú chuột ngồi cạnh nhau xem pháo hoa">
+  <defs><g id="rooster">
+    <path class="plume dark" d="M46 128C14 124 -8 98 0 66C12 82 26 92 44 98Z"/>
+    <path class="plume" d="M50 116C22 104 10 76 22 48C32 70 44 82 60 92Z"/>
+    <path class="plume dark" d="M56 106C38 90 34 68 46 50C50 68 58 80 68 90Z"/>
+    <path class="comb" d="M65 36C57 26 63 16 71 22C71 9 83 8 85 20C92 11 101 19 96 34Z"/>
+    <path class="beak" d="M97 49L112 69L93 67Z"/>
+    <path class="feather" d="M62 52C61 37 71 28 83 29C96 30 102 41 100 55C98 68 99 76 102 90C108 112 103 136 93 152L38 152C18 138 18 112 36 102C54 94 63 78 62 52Z"/>
+    <path class="comb" d="M93 67C102 76 101 88 94 87C87 86 87 75 93 67Z"/>
+    <path class="wing" d="M36 116C48 102 76 106 84 120C76 138 50 140 36 116Z"/>
+    <path class="fine" d="M80 51q5 5 10 1"/>
+  </g></defs>
+  <use href="#rooster" class="white" transform="translate(98 9.1) scale(0.94 0.94)"/>
+  <use href="#rooster" transform="translate(0 0.0) scale(1 1)"/>
+  <use href="#rooster" class="black" transform="translate(500 -6.1) scale(-1.04 1.04)"/>
+  <use href="#rooster" class="red" transform="translate(592 7.6) scale(-0.95 0.95)"/>
+  <g transform="translate(408 21.3) scale(-0.86 0.86)">
+    <circle class="ear" cx="78" cy="30" r="15"/>
+    <path class="fur" d="M26 152C12 116 30 80 56 74C84 78 100 114 92 152Z"/>
+    <path class="fur" d="M36 60C36 40 54 30 74 34C90 38 103 54 109 66C110 72 104 75 97 76C84 83 62 88 48 80C40 75 36 69 36 60Z"/>
+    <circle class="fur" cx="52" cy="34" r="20"/><circle class="ear" cx="53" cy="35" r="13"/>
+    <path class="fine" d="M77 55q5 5 10 0M93 69l-15 3M94 72l-12 7M66 112q14 2 20 12"/>
+    <circle class="nose" cx="108" cy="67" r="3.5"/>
+  </g>
+  <g transform="translate(200 0)">
+    <path class="limb thin" d="M30 149C4 158 4 204 32 206C52 206 54 184 38 184"/>
+    <path class="limb" d="M74 106C92 100 98 84 97 64"/>
+    <path class="stick" d="M97 66L101 26"/>
+    <path class="sparkler" d="M101 4V40M83 22H119M88 9L114 35M114 9L88 35"/>
+    <path class="monkey" d="M22 152C10 112 26 84 50 82C74 84 90 112 78 152Z"/>
+    <ellipse class="skin" cx="50" cy="128" rx="17" ry="21"/>
+    <circle class="monkey" cx="19" cy="52" r="12"/><circle class="monkey" cx="81" cy="52" r="12"/>
+    <circle class="skin" cx="19" cy="52" r="6.5"/><circle class="skin" cx="81" cy="52" r="6.5"/>
+    <path class="monkey" d="M50 20C48 12 54 9 58 12C56 14 56 17 57 20C73 23 82 36 81 51C80 69 67 82 50 82C33 82 20 69 19 51C18 35 31 21 50 20Z"/>
+    <path class="skin" d="M50 40C43 29 25 33 27 49C28 55 31 57 31 62C31 73 40 78 50 78C60 78 69 73 69 62C69 57 72 55 73 49C75 33 57 29 50 40Z"/>
+    <path class="fine" d="M35 51q4.500-5 9 0M56 51q4.500-5 9 0M47 60h.1M53 60h.1M41 66q9 8 18 0"/>
+  </g>
+</svg>
+
+<main>
+  <h1 id="title">Chúc Mừng Năm Mới <span>Cả Hội</span></h1>
+  <p class="sr" id="year" role="status"></p>
+  <article id="letter" tabindex="-1" hidden>
+    <h2>Gửi cả hội,</h2>
+    <p>Cảm ơn mọi người vì những lần tụ tập và những trận cười trong năm vừa rồi.</p>
+    <p>Chúc 4 con gà, 1 con khỉ và 1 con chuột năm 2027 thật khỏe, tiền vào như nước, làm gì cũng suôn sẻ.</p>
+    <p>Mong năm nay cả hội vẫn đông đủ và vui như thế này!</p>
+  </article>
+  <button id="go" type="button">Đón năm mới</button>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

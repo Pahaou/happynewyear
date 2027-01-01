@@ -28,13 +28,27 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
 .fine { fill: none; stroke: #0a1a26; stroke-width: 2; stroke-linecap: round; }
 .tail { fill: none; stroke: #d9979f; stroke-width: 3.5; stroke-linecap: round; }
 .feather, .wing, .plume { stroke: rgb(255 226 178 / calc(.28 + var(--flash) * .7)); stroke-width: 1.5; }
-.feather { fill: #d8c6ab; }
-.wing { fill: #b99c7c; }
-.plume { fill: #b4553f; }
-.plume.dark { fill: #2c7078; }
+.feather { fill: var(--body, #d8c6ab); }
+.wing { fill: var(--wing, #b99c7c); }
+.plume { fill: var(--plume, #b4553f); }
+.plume.dark { fill: var(--plume-dark, #2c7078); }
 .comb { fill: #d84a58; }
 .beak { fill: #f0b04e; }
 .bow { fill: var(--rose); stroke: none; }
+
+/* Trang hội bạn */
+.group { width: min(96vw, 68svh); bottom: calc(var(--quay) - min(96vw, 68svh) * .1351); }
+.white { --body: #eee6d8; --wing: #cfc3b0; --plume: #d9a548; --plume-dark: #8d9da3; }
+.black { --body: #4a5560; --wing: #333d47; --plume: #2f8a80; --plume-dark: #26485c; }
+.red { --body: #b9603c; --wing: #8c4229; --plume: #2c7078; --plume-dark: #e0a64b; }
+.black .fine { stroke: var(--ivory); }
+.monkey { fill: #7c543c; stroke: rgb(255 226 178 / calc(.28 + var(--flash) * .7)); stroke-width: 1.5; }
+.skin { fill: #e3bd97; }
+.limb { fill: none; stroke: #7c543c; stroke-width: 11; stroke-linecap: round; }
+.limb.thin { stroke-width: 6; }
+.stick { stroke: #b9b2a4; stroke-width: 2; }
+.sparkler { fill: none; stroke: var(--champagne); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 5; animation: sparkle .5s steps(3) infinite; }
+@keyframes sparkle { to { stroke-dashoffset: 14; } }
 
 main { position: fixed; inset: 0; pointer-events: none; }
 h1 { position: absolute; inset: 11svh 1.25rem auto; text-align: center; font-size: clamp(2.5rem, min(12vw, 7.5svh), 4.5rem); font-weight: 300; line-height: 1.05; letter-spacing: -.01em; transition: opacity 1s; }
@@ -61,6 +75,7 @@ button:active { scale: .97; }
 @media (min-width: 900px), (orientation: landscape) and (min-width: 560px) {
   :root { --quay: 15svh; --mouse: 25svh; }
   .couple { left: 73%; }
+  .group { left: 69%; width: min(52vw, 72svh); bottom: calc(var(--quay) - min(52vw, 72svh) * .1351); }
   h1 { inset: 17svh auto auto 7vw; text-align: left; font-size: min(7.2vw, 13svh); }
   #letter { inset: 10svh auto auto 7vw; width: min(44vw, 34rem); max-width: none; max-height: calc(86svh - var(--quay)); font-size: clamp(1.15rem, 3.5svh, 2rem); }
   button { left: 7vw; bottom: calc(var(--quay) / 2); translate: 0 50%; }
